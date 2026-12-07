@@ -30,9 +30,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .qrbox{background:#fff;border-radius:16px;padding:16px;text-align:center;color:#10302e;border:4px solid var(--mango);justify-self:center}
 .qrbox div.q{width:176px;height:176px;margin:0 auto 8px}
 .qrbox small{display:block;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding-bottom:48px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.item .em{font-size:3rem;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding-bottom:48px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.thumb{width:100%;height:112px;border-radius:12px;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--line);display:grid;place-items:center;padding:8px}
+.thumb svg{width:92px;height:92px;display:block}
 .item p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .price{font-weight:800;font-size:1.1rem}
@@ -41,6 +42,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:none}
 .veil.on{display:block}
 .line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-item-title{display:inline-flex;align-items:center;gap:8px}
+.mini-ico{width:24px;height:24px;flex:0 0 auto;display:inline-grid;place-items:center}
+.mini-ico svg{width:24px;height:24px}
 .qty{display:inline-flex;align-items:center;gap:8px}
 .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
 label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
@@ -64,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
   <section class="hero">
     <div>
       <h1>Cebu’s best pasalubong, one scan away.</h1>
-      <p>Dried mangoes, otap, danggit and more, packed fresh in Cebu City. Scan the code to open this shop on your phone, then pay by QR at checkout.</p>
+      <p>Dried mangoes, dried squid, otap, masareal, rosquillos and more, packed fresh in Cebu City. Scan the code to open this shop on your phone, then pay by QR at checkout.</p>
     </div>
     <div class="qrbox">
       <div class="q" id="storeQR"></div>
@@ -113,14 +117,80 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+const ART={
+  mango:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="36" cy="54" rx="22" ry="15" transform="rotate(-24 36 54)" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+    <ellipse cx="35" cy="53" rx="15" ry="9" transform="rotate(-24 35 53)" fill="#fbbf24" opacity=".65"/>
+    <ellipse cx="60" cy="44" rx="21" ry="14" transform="rotate(-14 60 44)" fill="#ea580c" stroke="#7c2d12" stroke-width="2.5"/>
+    <path d="M50 41c5-2 11-1 15 2" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  squid:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <path d="M48 14c12 0 19 11 19 25 0 9-5 16-11 20l6 21-6-5-5 7-2-8-4 8-4-7-6 5 5-21c-6-4-11-11-11-20 0-14 7-25 19-25Z" fill="#d97757" stroke="#6b2d1c" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M48 18v34M39 27c4 3 14 3 18 0M38 38c5 3 15 3 20 0" stroke="#8c3d27" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  otap:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="50" rx="30" ry="18" transform="rotate(-8 48 50)" fill="#d48c3a" stroke="#6e3d10" stroke-width="2.5"/>
+    <ellipse cx="48" cy="48" rx="23" ry="12" transform="rotate(-8 48 48)" fill="#f2bc6b" stroke="#9c5c1d" stroke-width="1.8"/>
+    <path d="M31 49c11-4 23-3 34 1M34 54c9-3 19-2 28 1" stroke="#8c4e14" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`,
+  budbud:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <rect x="18" y="34" width="60" height="28" rx="10" transform="rotate(-10 48 48)" fill="#4d8b46" stroke="#1f471b" stroke-width="2.5"/>
+    <path d="M24 34c14 8 34 6 48-2M26 58c15-5 33-3 46 4" stroke="#88c27b" stroke-width="2" stroke-linecap="round"/>
+    <path d="M35 30l4 31M61 25l4 31" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`,
+  danggit:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <path d="M22 48c10-15 32-18 50-8l12-8-4 16 4 16-12-8c-18 10-40 7-50-8Z" fill="#c98a4b" stroke="#663d18" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="33" cy="45" r="2.5" fill="#45270e"/>
+    <path d="M43 38v20M52 37v22M61 39v18" stroke="#8a5322" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`,
+  tablea:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <circle cx="38" cy="52" r="20" fill="#4a2518" stroke="#240f08" stroke-width="2.5"/>
+    <circle cx="59" cy="44" r="19" fill="#5e3020" stroke="#240f08" stroke-width="2.5"/>
+    <circle cx="59" cy="44" r="12" fill="none" stroke="#8a4d36" stroke-width="1.8"/>
+    <path d="M30 45c5-4 11-4 15 0" stroke="#8a4d36" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  chorizo:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <rect x="24" y="24" width="18" height="48" rx="9" transform="rotate(-18 33 48)" fill="#b93829" stroke="#5c150e" stroke-width="2.5"/>
+    <rect x="52" y="24" width="18" height="48" rx="9" transform="rotate(14 61 48)" fill="#a82f22" stroke="#5c150e" stroke-width="2.5"/>
+    <path d="M27 36l13-4M29 54l13-4M54 34l14 3M52 52l14 3" stroke="#f3b6a8" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  masareal:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <polygon points="48,20 80,38 48,56 16,38" fill="#f7e6c4" stroke="#8c6d3f" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="16,38 48,56 48,76 16,58" fill="#e5cfa4" stroke="#8c6d3f" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="80,38 48,56 48,76 80,58" fill="#d1b582" stroke="#8c6d3f" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>`,
+  rosquillos:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <circle cx="36" cy="54" r="18" fill="#e7a656" stroke="#784714" stroke-width="2.5"/>
+    <circle cx="36" cy="54" r="6" fill="var(--card)" stroke="#784714" stroke-width="2.2"/>
+    <circle cx="60" cy="40" r="16" fill="#f0b66a" stroke="#784714" stroke-width="2.5"/>
+    <circle cx="60" cy="40" r="5" fill="var(--card)" stroke="#784714" stroke-width="2.2"/>
+  </svg>`,
+  pinasugbo:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <path d="M24 58c8-18 28-24 48-16-6 14-24 22-48 16Z" fill="#c67d28" stroke="#63380a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M32 52c8-6 18-8 28-6M38 57c8-4 16-5 24-4" stroke="#f7cf79" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="68" cy="41" r="4" fill="#d97706" stroke="#63380a" stroke-width="2"/>
+  </svg>`,
+  torta:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="54" rx="30" ry="18" fill="#c98438" stroke="#63370c" stroke-width="2.5"/>
+    <ellipse cx="48" cy="48" rx="28" ry="16" fill="#f3c46b" stroke="#7c4714" stroke-width="2.2"/>
+    <path d="M30 47c10 5 26 5 36 0" stroke="#9a5b1b" stroke-width="2" stroke-linecap="round"/>
+  </svg>`
+};
+
 const PRODUCTS=[
- {id:1,name:'Dried Mangoes',desc:'Sweet, chewy Cebu mangoes. 200 g pack.',price:180,em:'🥭'},
- {id:2,name:'Otap',desc:'Flaky, crisp oval biscuits. Box of 12.',price:95,em:'🍪'},
- {id:3,name:'Budbud Kabog',desc:'Millet rice cakes wrapped in banana leaf.',price:70,em:'🍙'},
- {id:4,name:'Danggit',desc:'Crispy dried rabbitfish, ready to fry. 250 g.',price:150,em:'🐟'},
- {id:5,name:'Tablea Sikwate',desc:'Pure cacao tablets for hot chocolate. 10 pcs.',price:160,em:'🍫'},
- {id:6,name:'Cebu Chorizo',desc:'Sweet-savory native sausage. 6 pcs.',price:220,em:'🌭'}
+ {id:1,name:'Dried Mangoes',desc:'Sweet, chewy Cebu mangoes. 200 g pack.',price:180,art:'mango'},
+ {id:2,name:'Dried Squid',desc:'Savory sun-dried pusit, tender and crisp. 150 g pack.',price:195,art:'squid'},
+ {id:3,name:'Masareal',desc:'Soft, crumbly peanut-milk fudge bars. Box of 16.',price:110,art:'masareal'},
+ {id:4,name:'Otap',desc:'Flaky, crisp oval biscuits. Box of 12.',price:95,art:'otap'},
+ {id:5,name:'Rosquillos',desc:'Classic ring-shaped Cebu butter cookies. Pack of 10.',price:105,art:'rosquillos'},
+ {id:6,name:'Pinasugbo',desc:'Caramelized banana slices glazed with sesame. 200 g.',price:85,art:'pinasugbo'},
+ {id:7,name:'Budbud Kabog',desc:'Millet rice cakes wrapped in banana leaf.',price:70,art:'budbud'},
+ {id:8,name:'Cebu Torta',desc:'Rich traditional sponge cake baked with tuba and lard.',price:140,art:'torta'},
+ {id:9,name:'Danggit',desc:'Crispy dried rabbitfish, ready to fry. 250 g.',price:150,art:'danggit'},
+ {id:10,name:'Tablea Sikwate',desc:'Pure cacao tablets for hot chocolate. 10 pcs.',price:160,art:'tablea'},
+ {id:11,name:'Cebu Chorizo',desc:'Sweet-savory native sausage. 6 pcs.',price:220,art:'chorizo'}
 ];
+
 const cart={};
 const $=id=>document.getElementById(id);
 const peso=n=>'₱'+n.toLocaleString('en-PH');
@@ -133,11 +203,11 @@ function renderCart(){
   $('count').textContent=items.reduce((s,p)=>s+cart[p.id],0);
   $('empty').style.display=items.length?'none':'block';
   $('toCheckout').disabled=!items.length;
-  $('lines').innerHTML=items.map(p=>`<div class="line"><strong>${p.em} ${p.name}</strong><span>${peso(p.price*cart[p.id])}</span>
+  $('lines').innerHTML=items.map(p=>`<div class="line"><strong class="cart-item-title"><span class="mini-ico">${ART[p.art]}</span>${p.name}</strong><span>${peso(p.price*cart[p.id])}</span>
     <span class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button>${cart[p.id]}<button data-d="1" data-id="${p.id}" aria-label="Add one ${p.name}">+</button></span><span></span></div>`).join('');
   $('total').textContent=$('total2').textContent=peso(total());
 }
-$('grid').innerHTML=PRODUCTS.map(p=>`<article class="item"><div class="em">${p.em}</div><h3>${p.name}</h3><p>${p.desc}</p>
+$('grid').innerHTML=PRODUCTS.map(p=>`<article class="item"><div class="thumb">${ART[p.art]}</div><h3>${p.name}</h3><p>${p.desc}</p>
   <div class="row"><span class="price">${peso(p.price)}</span><button class="btn" data-add="${p.id}">Add to cart</button></div></article>`).join('');
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
