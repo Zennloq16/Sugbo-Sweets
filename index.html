@@ -17,34 +17,44 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--mango);outline-offset:2px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
-.logo{font:800 1.25rem 'Bricolage Grotesque',sans-serif}
-.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--teal);color:var(--on-teal)}
+.school{background:var(--mango);color:#10302e;text-align:center;font-weight:700;font-size:.85rem;padding:7px 14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.25rem 'Bricolage Grotesque',sans-serif}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#ffd43b,#f08c00);display:block;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--teal);color:var(--on-teal);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn.alt{background:var(--mango);color:var(--on-mango)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--mango);color:var(--on-mango);font-size:.8rem;text-align:center;margin-left:6px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:40px 0 28px}
-.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800}
-.hero p{color:var(--muted);max-width:46ch}
-.qrbox{background:#fff;border-radius:16px;padding:16px;text-align:center;color:#10302e;border:4px solid var(--mango);justify-self:center}
+.herobg{background:radial-gradient(900px 420px at 88% -10%,color-mix(in srgb,var(--mango) 32%,transparent),transparent 62%),radial-gradient(700px 380px at 0% 100%,color-mix(in srgb,var(--teal) 18%,transparent),transparent 65%)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:52px 0 40px}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:46ch;font-size:1.05rem}
+.pill{display:inline-block;border:1px dashed var(--teal);color:var(--teal);border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85rem;margin-bottom:14px}
+.qrbox{background:#fff;border-radius:18px;padding:16px;text-align:center;color:#10302e;border:4px solid var(--mango);justify-self:center;box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}
 .qrbox div.q{width:176px;height:176px;margin:0 auto 8px}
 .qrbox small{display:block;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding-bottom:48px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.thumb{width:100%;height:112px;border-radius:12px;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--line);display:grid;place-items:center;padding:8px}
-.thumb svg{width:92px;height:92px;display:block}
+.sec{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.sec p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding-bottom:56px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 28px -22px color-mix(in srgb,var(--teal) 70%,transparent);transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-4px);box-shadow:0 20px 34px -20px color-mix(in srgb,var(--teal) 75%,transparent)}
+.item h3,.item p,.item .row{padding:0 6px}
+.thumb{height:150px;border-radius:14px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--mango) 26%,var(--card)),color-mix(in srgb,var(--teal) 10%,var(--bg)));display:grid;place-items:center}
+.thumb svg{width:128px;height:128px;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
 .item p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.price{font-weight:800;font-size:1.1rem}
+.price{font-weight:800;font-size:1.15rem}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);z-index:20;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s}
 .panel.open{transform:none;visibility:visible}
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:none}
 .veil.on{display:block}
 .line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cart-item-title{display:inline-flex;align-items:center;gap:8px}
-.mini-ico{width:24px;height:24px;flex:0 0 auto;display:inline-grid;place-items:center}
-.mini-ico svg{width:24px;height:24px}
+.mini-ico{width:30px;height:30px;flex:0 0 auto;display:inline-grid;place-items:center}
+.mini-ico svg{width:30px;height:30px}
 .qty{display:inline-flex;align-items:center;gap:8px}
 .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
 label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
@@ -53,32 +63,51 @@ input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px
 .total{font:800 1.4rem 'Bricolage Grotesque',sans-serif}
 .rcpt{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:16px 0}
 .note{font-size:.85rem;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}
-@media(max-width:720px){.hero{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+.warn{border:1px dashed var(--mango);border-radius:10px;padding:8px 10px;font-size:.85rem;margin:12px 0 0;background:color-mix(in srgb,var(--mango) 14%,transparent)}
+footer{background:var(--card);border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:36px}}
+@media(prefers-reduced-motion:reduce){.panel,.item,.btn{transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd43b"/><stop offset=".6" stop-color="#f59f00"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cfb0"/><stop offset=".6" stop-color="#d98b6a"/><stop offset="1" stop-color="#a8543a"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a6"/><stop offset=".55" stop-color="#e0a24a"/><stop offset="1" stop-color="#b9742a"/></linearGradient>
+<linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd674"/><stop offset=".6" stop-color="#4c9a3a"/><stop offset="1" stop-color="#2a6a24"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecc994"/><stop offset=".6" stop-color="#c18a4d"/><stop offset="1" stop-color="#8b5a2b"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4630"/><stop offset=".6" stop-color="#4a2518"/><stop offset="1" stop-color="#2a1209"/></linearGradient>
+<linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ea6552"/><stop offset=".6" stop-color="#b02a1d"/><stop offset="1" stop-color="#7a150d"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#e3c98f"/></linearGradient>
+<linearGradient id="gK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2b24a"/><stop offset=".6" stop-color="#b86a16"/><stop offset="1" stop-color="#7a420a"/></linearGradient>
+</defs></svg>
+
+<div class="school">This is a project for school purposes only. No real products are sold and no payments are made.</div>
 <header>
-  <span class="logo">Sugbo Sweets</span>
+  <span class="logo"><i></i>Sugbo Sweets</span>
   <button class="btn" id="cartBtn">Cart<span class="badge" id="count">0</span></button>
 </header>
 
+<div class="herobg">
 <main class="wrap">
   <section class="hero">
     <div>
+      <span class="pill">BSIS E-Commerce project</span>
       <h1>Cebu’s best pasalubong, one scan away.</h1>
-      <p>Dried mangoes, dried squid, otap, masareal, rosquillos and more, packed fresh in Cebu City. Scan the code to open this shop on your phone, then pay by QR at checkout.</p>
+      <p>Dried mangoes, dried squid, otap, masareal, rosquillos and more. Scan the code to open this shop on your phone, then pay by QR at checkout.</p>
     </div>
     <div class="qrbox">
       <div class="q" id="storeQR"></div>
       <small>Scan to open the shop</small>
     </div>
   </section>
+  <div class="sec"><h2>Pasalubong favorites</h2><p>11 Cebu classics</p></div>
   <section class="grid" id="grid" aria-label="Products"></section>
 </main>
+</div>
 
-<footer><div class="wrap">Sugbo Sweets is a school project for BSIS E-Commerce. Payments and orders are demos; no money is charged.</div></footer>
+<footer><div class="wrap"><strong>For school purposes only.</strong> Sugbo Sweets is a student project for BSIS E-Commerce. Products, prices, orders and QR payments are demonstrations; nothing is sold or charged.</div></footer>
 
 <div class="veil" id="veil"></div>
 
@@ -92,6 +121,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 
 <aside class="panel" id="checkout" aria-label="Checkout">
   <div class="row"><h2>Checkout</h2><button class="btn ghost" data-close>Close</button></div>
+  <p class="warn">School project only. Use sample details, not real payment information.</p>
   <form id="form" novalidate>
     <label for="name">Full name</label><input id="name" autocomplete="name">
     <label for="phone">Mobile number</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX">
@@ -112,70 +142,26 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
     <div class="qrbox" id="payBox"><div class="q" id="payQR"></div><small>Scan to pay</small></div>
   </div>
   <div id="rlines"></div>
-  <p class="note">Show the order QR to the rider on delivery. The payment QR is a demo and does not connect to a real wallet.</p>
+  <p class="warn">This is a project for school purposes only. The order and payment QR codes are demos and are not linked to any real wallet.</p>
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+const SH='<ellipse cx="48" cy="84" rx="32" ry="5" fill="url(#sh)"/>';
 const ART={
-  mango:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <ellipse cx="36" cy="54" rx="22" ry="15" transform="rotate(-24 36 54)" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
-    <ellipse cx="35" cy="53" rx="15" ry="9" transform="rotate(-24 35 53)" fill="#fbbf24" opacity=".65"/>
-    <ellipse cx="60" cy="44" rx="21" ry="14" transform="rotate(-14 60 44)" fill="#ea580c" stroke="#7c2d12" stroke-width="2.5"/>
-    <path d="M50 41c5-2 11-1 15 2" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/>
-  </svg>`,
-  squid:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <path d="M48 14c12 0 19 11 19 25 0 9-5 16-11 20l6 21-6-5-5 7-2-8-4 8-4-7-6 5 5-21c-6-4-11-11-11-20 0-14 7-25 19-25Z" fill="#d97757" stroke="#6b2d1c" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M48 18v34M39 27c4 3 14 3 18 0M38 38c5 3 15 3 20 0" stroke="#8c3d27" stroke-width="2" stroke-linecap="round"/>
-  </svg>`,
-  otap:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <ellipse cx="48" cy="50" rx="30" ry="18" transform="rotate(-8 48 50)" fill="#d48c3a" stroke="#6e3d10" stroke-width="2.5"/>
-    <ellipse cx="48" cy="48" rx="23" ry="12" transform="rotate(-8 48 48)" fill="#f2bc6b" stroke="#9c5c1d" stroke-width="1.8"/>
-    <path d="M31 49c11-4 23-3 34 1M34 54c9-3 19-2 28 1" stroke="#8c4e14" stroke-width="1.6" stroke-linecap="round"/>
-  </svg>`,
-  budbud:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <rect x="18" y="34" width="60" height="28" rx="10" transform="rotate(-10 48 48)" fill="#4d8b46" stroke="#1f471b" stroke-width="2.5"/>
-    <path d="M24 34c14 8 34 6 48-2M26 58c15-5 33-3 46 4" stroke="#88c27b" stroke-width="2" stroke-linecap="round"/>
-    <path d="M35 30l4 31M61 25l4 31" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>`,
-  danggit:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <path d="M22 48c10-15 32-18 50-8l12-8-4 16 4 16-12-8c-18 10-40 7-50-8Z" fill="#c98a4b" stroke="#663d18" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="33" cy="45" r="2.5" fill="#45270e"/>
-    <path d="M43 38v20M52 37v22M61 39v18" stroke="#8a5322" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>`,
-  tablea:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <circle cx="38" cy="52" r="20" fill="#4a2518" stroke="#240f08" stroke-width="2.5"/>
-    <circle cx="59" cy="44" r="19" fill="#5e3020" stroke="#240f08" stroke-width="2.5"/>
-    <circle cx="59" cy="44" r="12" fill="none" stroke="#8a4d36" stroke-width="1.8"/>
-    <path d="M30 45c5-4 11-4 15 0" stroke="#8a4d36" stroke-width="2" stroke-linecap="round"/>
-  </svg>`,
-  chorizo:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <rect x="24" y="24" width="18" height="48" rx="9" transform="rotate(-18 33 48)" fill="#b93829" stroke="#5c150e" stroke-width="2.5"/>
-    <rect x="52" y="24" width="18" height="48" rx="9" transform="rotate(14 61 48)" fill="#a82f22" stroke="#5c150e" stroke-width="2.5"/>
-    <path d="M27 36l13-4M29 54l13-4M54 34l14 3M52 52l14 3" stroke="#f3b6a8" stroke-width="2" stroke-linecap="round"/>
-  </svg>`,
-  masareal:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <polygon points="48,20 80,38 48,56 16,38" fill="#f7e6c4" stroke="#8c6d3f" stroke-width="2.5" stroke-linejoin="round"/>
-    <polygon points="16,38 48,56 48,76 16,58" fill="#e5cfa4" stroke="#8c6d3f" stroke-width="2.5" stroke-linejoin="round"/>
-    <polygon points="80,38 48,56 48,76 80,58" fill="#d1b582" stroke="#8c6d3f" stroke-width="2.5" stroke-linejoin="round"/>
-  </svg>`,
-  rosquillos:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <circle cx="36" cy="54" r="18" fill="#e7a656" stroke="#784714" stroke-width="2.5"/>
-    <circle cx="36" cy="54" r="6" fill="var(--card)" stroke="#784714" stroke-width="2.2"/>
-    <circle cx="60" cy="40" r="16" fill="#f0b66a" stroke="#784714" stroke-width="2.5"/>
-    <circle cx="60" cy="40" r="5" fill="var(--card)" stroke="#784714" stroke-width="2.2"/>
-  </svg>`,
-  pinasugbo:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <path d="M24 58c8-18 28-24 48-16-6 14-24 22-48 16Z" fill="#c67d28" stroke="#63380a" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M32 52c8-6 18-8 28-6M38 57c8-4 16-5 24-4" stroke="#f7cf79" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="68" cy="41" r="4" fill="#d97706" stroke="#63380a" stroke-width="2"/>
-  </svg>`,
-  torta:`<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <ellipse cx="48" cy="54" rx="30" ry="18" fill="#c98438" stroke="#63370c" stroke-width="2.5"/>
-    <ellipse cx="48" cy="48" rx="28" ry="16" fill="#f3c46b" stroke="#7c4714" stroke-width="2.2"/>
-    <path d="M30 47c10 5 26 5 36 0" stroke="#9a5b1b" stroke-width="2" stroke-linecap="round"/>
-  </svg>`
+mango:`<path d="M14 62c4-24 28-36 52-26-3 24-28 40-52 26Z" fill="url(#gM)" stroke="#a84a0a" stroke-width="1.5"/><path d="M60 56c6-10 16-14 24-10-1 14-13 24-28 22Z" fill="url(#gM)" stroke="#a84a0a" stroke-width="1.5"/><path d="M24 56c8-12 20-18 34-16" stroke="#fff3b0" stroke-width="3" stroke-linecap="round" opacity=".7"/><ellipse cx="70" cy="54" rx="6" ry="2.5" fill="#fff" opacity=".4" transform="rotate(-30 70 54)"/>`,
+squid:`<path d="M48 10c14 0 22 13 21 28-1 10-6 17-12 21l8 21-9-6-5 8-3-9-3 9-5-8-9 6 8-21c-6-4-11-11-12-21-1-15 7-28 21-28Z" fill="url(#gS)" stroke="#7a3a22" stroke-width="1.5"/><path d="M48 14v42M38 26c5 4 15 4 20 0M36 38c6 4 18 4 24 0" stroke="#7a3a22" stroke-width="1.3" stroke-linecap="round" opacity=".55"/><ellipse cx="38" cy="30" rx="4" ry="13" fill="#fff" opacity=".3"/>`,
+masareal:`<polygon points="48,22 82,38 48,54 14,38" fill="#fff8e6" stroke="#a88a52" stroke-width="1.5" stroke-linejoin="round"/><polygon points="14,38 48,54 48,78 14,62" fill="url(#gW)" stroke="#a88a52" stroke-width="1.5" stroke-linejoin="round"/><polygon points="82,38 48,54 48,78 82,62" fill="#d6b97c" stroke="#a88a52" stroke-width="1.5" stroke-linejoin="round"/><g fill="#c98f4a"><circle cx="40" cy="38" r="2"/><circle cx="54" cy="34" r="1.8"/><circle cx="62" cy="40" r="2"/><circle cx="30" cy="66" r="1.5"/></g>`,
+otap:`<ellipse cx="48" cy="52" rx="34" ry="17" transform="rotate(-10 48 52)" fill="url(#gB)" stroke="#8a5218" stroke-width="1.5"/><g stroke="#8a5218" stroke-width="1.3" stroke-linecap="round" opacity=".55" fill="none"><path d="M24 50c12-6 28-8 48-4"/><path d="M26 57c12-5 26-6 44-3"/><path d="M30 44c10-4 22-5 36-3"/></g><ellipse cx="38" cy="45" rx="11" ry="3" transform="rotate(-14 38 45)" fill="#fff" opacity=".4"/>`,
+rosquillos:`<circle cx="34" cy="56" r="13" fill="none" stroke="url(#gB)" stroke-width="12"/><circle cx="34" cy="56" r="19" fill="none" stroke="#8a5218" stroke-width="1.2"/><circle cx="34" cy="56" r="7" fill="none" stroke="#8a5218" stroke-width="1.2"/><circle cx="62" cy="40" r="12" fill="none" stroke="url(#gB)" stroke-width="11"/><circle cx="62" cy="40" r="17.5" fill="none" stroke="#8a5218" stroke-width="1.2"/><circle cx="62" cy="40" r="6.5" fill="none" stroke="#8a5218" stroke-width="1.2"/><path d="M24 48c3-4 7-6 11-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>`,
+pinasugbo:`<g stroke="#63380a" stroke-width="1.5"><rect x="14" y="48" width="58" height="15" rx="7.5" transform="rotate(-18 43 55)" fill="url(#gK)"/><rect x="26" y="38" width="56" height="15" rx="7.5" transform="rotate(8 54 45)" fill="url(#gK)"/></g><g fill="#fff4d6"><circle cx="30" cy="56" r="1.4"/><circle cx="44" cy="50" r="1.4"/><circle cx="56" cy="44" r="1.4"/><circle cx="70" cy="46" r="1.4"/><circle cx="38" cy="43" r="1.4"/></g><path d="M22 52c8-4 16-6 26-6" stroke="#ffe3a0" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`,
+budbud:`<rect x="14" y="34" width="68" height="30" rx="12" transform="rotate(-10 48 49)" fill="url(#gL)" stroke="#1f471b" stroke-width="1.5"/><ellipse cx="20" cy="52" rx="5" ry="11" transform="rotate(-10 20 52)" fill="#fffdf4" stroke="#8a8a70" stroke-width="1"/><path d="M26 36c14 8 34 6 50-2" stroke="#b9e59d" stroke-width="2" stroke-linecap="round" opacity=".7" fill="none"/><path d="M40 32l4 32M60 28l4 32" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"/>`,
+torta:`<path d="M14 50v14c0 9 15 16 34 16s34-7 34-16V50Z" fill="url(#gB)" stroke="#7c4714" stroke-width="1.5"/><ellipse cx="48" cy="50" rx="34" ry="13" fill="#f7dc96" stroke="#7c4714" stroke-width="1.5"/><ellipse cx="48" cy="48" rx="26" ry="8" fill="#fff0c0" opacity=".6"/><g fill="#c98f4a"><circle cx="38" cy="48" r="1.6"/><circle cx="52" cy="45" r="1.6"/><circle cx="60" cy="50" r="1.6"/><circle cx="44" cy="53" r="1.6"/></g>`,
+danggit:`<path d="M12 48c12-17 36-20 56-8l14-8-5 18 5 18-14-8c-20 12-44 8-56-12Z" fill="url(#gF)" stroke="#663d18" stroke-width="1.5" stroke-linejoin="round"/><circle cx="26" cy="45" r="2.6" fill="#2d1809"/><path d="M40 36v24M50 35v26M60 37v22" stroke="#7a4a1d" stroke-width="1.4" stroke-linecap="round" opacity=".6"/><path d="M26 40c8-6 20-8 30-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>`,
+tablea:`<path d="M12 56v10c0 7 13 12 28 12s28-5 28-12V56Z" fill="url(#gC)" stroke="#1d0b05" stroke-width="1.5"/><ellipse cx="40" cy="56" rx="28" ry="10" fill="#6b3a26" stroke="#1d0b05" stroke-width="1.5"/><path d="M62 38v8c0 6 10 10 22 10V42Z" fill="url(#gC)"/><ellipse cx="73" cy="38" rx="13" ry="5" fill="#6b3a26" stroke="#1d0b05" stroke-width="1.3"/><ellipse cx="32" cy="53" rx="10" ry="2.8" fill="#fff" opacity=".22"/>`,
+chorizo:`<rect x="16" y="22" width="20" height="54" rx="10" transform="rotate(-18 26 49)" fill="url(#gR)" stroke="#5c150e" stroke-width="1.5"/><rect x="52" y="20" width="20" height="54" rx="10" transform="rotate(14 62 47)" fill="url(#gR)" stroke="#5c150e" stroke-width="1.5"/><path d="M20 34l14-5M22 56l14-5M56 33l14 4M54 54l14 4" stroke="#7a150d" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="25" cy="38" rx="3" ry="12" fill="#fff" opacity=".3" transform="rotate(-18 25 38)"/><path d="M42 18c4-6 10-6 14 0" stroke="#c9a76a" stroke-width="2" fill="none" stroke-linecap="round"/>`
 };
+const icon=k=>`<svg viewBox="0 0 96 96" aria-hidden="true">${SH}${ART[k]}</svg>`;
 
 const PRODUCTS=[
  {id:1,name:'Dried Mangoes',desc:'Sweet, chewy Cebu mangoes. 200 g pack.',price:180,art:'mango'},
@@ -203,11 +189,11 @@ function renderCart(){
   $('count').textContent=items.reduce((s,p)=>s+cart[p.id],0);
   $('empty').style.display=items.length?'none':'block';
   $('toCheckout').disabled=!items.length;
-  $('lines').innerHTML=items.map(p=>`<div class="line"><strong class="cart-item-title"><span class="mini-ico">${ART[p.art]}</span>${p.name}</strong><span>${peso(p.price*cart[p.id])}</span>
+  $('lines').innerHTML=items.map(p=>`<div class="line"><strong class="cart-item-title"><span class="mini-ico">${icon(p.art)}</span>${p.name}</strong><span>${peso(p.price*cart[p.id])}</span>
     <span class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button>${cart[p.id]}<button data-d="1" data-id="${p.id}" aria-label="Add one ${p.name}">+</button></span><span></span></div>`).join('');
   $('total').textContent=$('total2').textContent=peso(total());
 }
-$('grid').innerHTML=PRODUCTS.map(p=>`<article class="item"><div class="thumb">${ART[p.art]}</div><h3>${p.name}</h3><p>${p.desc}</p>
+$('grid').innerHTML=PRODUCTS.map(p=>`<article class="item"><div class="thumb">${icon(p.art)}</div><h3>${p.name}</h3><p>${p.desc}</p>
   <div class="row"><span class="price">${peso(p.price)}</span><button class="btn" data-add="${p.id}">Add to cart</button></div></article>`).join('');
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -230,7 +216,7 @@ $('form').addEventListener('submit',e=>{
   $('rlines').innerHTML=items.map(p=>`<div class="row line"><span>${cart[p.id]} × ${p.name}</span><span>${peso(cart[p.id]*p.price)}</span></div>`).join('')+`<div class="row" style="margin-top:12px"><strong>Total (${useQR?'paid by QR':'cash on delivery'})</strong><span class="total">${peso(sum)}</span></div>`;
   qr('orderQR',`ORDER:${oid}|NAME:${name}|TOTAL:${sum}|ITEMS:${items.map(p=>cart[p.id]+'x'+p.name).join(',')}`);
   $('payBox').style.display=useQR?'block':'none';
-  if(useQR)qr('payQR',`SUGBOSWEETS-PAY|${oid}|PHP ${sum}.00`);
+  if(useQR)qr('payQR',`SUGBOSWEETS-PAY|${oid}|PHP ${sum}.00|SCHOOL PROJECT`);
   PRODUCTS.forEach(p=>delete cart[p.id]);renderCart();$('form').reset();openPanel('receipt');
 });
 qr('storeQR',location.href.split('#')[0]);
