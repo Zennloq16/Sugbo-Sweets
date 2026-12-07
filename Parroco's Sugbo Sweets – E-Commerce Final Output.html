@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sugbo Sweets – Cebu Pasalubong Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f4;--card:#ffffff;--ink:#10302e;--muted:#506664;--line:#d5e1dd;--teal:#0e5a55;--mango:#f5b301;--on-teal:#ffffff;--on-mango:#10302e;--danger:#b42318;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b1a;--card:#122827;--ink:#e8f2ef;--muted:#9bb5b0;--line:#244240;--teal:#5fd1c4;--on-teal:#06201e;--danger:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1b1a;--card:#122827;--ink:#e8f2ef;--muted:#9bb5b0;--line:#244240;--teal:#5fd1c4;--on-teal:#06201e;--danger:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font:800 1.25rem 'Bricolage Grotesque',sans-serif}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--teal);color:var(--on-teal)}
+.btn.alt{background:var(--mango);color:var(--on-mango)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--mango);color:var(--on-mango);font-size:.8rem;text-align:center;margin-left:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:40px 0 28px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800}
+.hero p{color:var(--muted);max-width:46ch}
+.qrbox{background:#fff;border-radius:16px;padding:16px;text-align:center;color:#10302e;border:4px solid var(--mango);justify-self:center}
+.qrbox div.q{width:176px;height:176px;margin:0 auto 8px}
+.qrbox small{display:block;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding-bottom:48px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.item .em{font-size:3rem;line-height:1}
+.item p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;font-size:1.1rem}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);z-index:20;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s}
+.panel.open{transform:none;visibility:visible}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:none}
+.veil.on{display:block}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.err{color:var(--danger);font-size:.9rem;min-height:1.2em;margin-top:8px}
+.total{font:800 1.4rem 'Bricolage Grotesque',sans-serif}
+.rcpt{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:16px 0}
+.note{font-size:.85rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">Sugbo Sweets</span>
+  <button class="btn" id="cartBtn">Cart<span class="badge" id="count">0</span></button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Cebu’s best pasalubong, one scan away.</h1>
+      <p>Dried mangoes, otap, danggit and more, packed fresh in Cebu City. Scan the code to open this shop on your phone, then pay by QR at checkout.</p>
+    </div>
+    <div class="qrbox">
+      <div class="q" id="storeQR"></div>
+      <small>Scan to open the shop</small>
+    </div>
+  </section>
+  <section class="grid" id="grid" aria-label="Products"></section>
+</main>
+
+<footer><div class="wrap">Sugbo Sweets is a school project for BSIS E-Commerce. Payments and orders are demos; no money is charged.</div></footer>
+
+<div class="veil" id="veil"></div>
+
+<aside class="panel" id="cart" aria-label="Shopping cart">
+  <div class="row"><h2>Your cart</h2><button class="btn ghost" data-close>Close</button></div>
+  <div id="lines"></div>
+  <p id="empty" class="note">Your cart is empty. Add a product to start.</p>
+  <div class="row" style="margin-top:16px"><span>Total</span><span class="total" id="total">₱0</span></div>
+  <button class="btn alt" id="toCheckout" style="width:100%;margin-top:12px">Go to checkout</button>
+</aside>
+
+<aside class="panel" id="checkout" aria-label="Checkout">
+  <div class="row"><h2>Checkout</h2><button class="btn ghost" data-close>Close</button></div>
+  <form id="form" novalidate>
+    <label for="name">Full name</label><input id="name" autocomplete="name">
+    <label for="phone">Mobile number</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX">
+    <label for="addr">Delivery address</label><textarea id="addr" rows="2" autocomplete="street-address"></textarea>
+    <label for="pay">Payment method</label>
+    <select id="pay"><option value="qr">Pay by QR (GCash-style)</option><option value="cod">Cash on delivery</option></select>
+    <div class="err" id="err" role="alert"></div>
+    <div class="row" style="margin-top:8px"><span>Total</span><span class="total" id="total2">₱0</span></div>
+    <button class="btn alt" type="submit" style="width:100%;margin-top:12px">Place order</button>
+  </form>
+</aside>
+
+<aside class="panel" id="receipt" aria-label="Order receipt">
+  <div class="row"><h2>Order placed</h2><button class="btn ghost" data-close>Close</button></div>
+  <p id="rinfo"></p>
+  <div class="rcpt">
+    <div class="qrbox"><div class="q" id="orderQR"></div><small>Order receipt</small></div>
+    <div class="qrbox" id="payBox"><div class="q" id="payQR"></div><small>Scan to pay</small></div>
+  </div>
+  <div id="rlines"></div>
+  <p class="note">Show the order QR to the rider on delivery. The payment QR is a demo and does not connect to a real wallet.</p>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const PRODUCTS=[
+ {id:1,name:'Dried Mangoes',desc:'Sweet, chewy Cebu mangoes. 200 g pack.',price:180,em:'🥭'},
+ {id:2,name:'Otap',desc:'Flaky, crisp oval biscuits. Box of 12.',price:95,em:'🍪'},
+ {id:3,name:'Budbud Kabog',desc:'Millet rice cakes wrapped in banana leaf.',price:70,em:'🍙'},
+ {id:4,name:'Danggit',desc:'Crispy dried rabbitfish, ready to fry. 250 g.',price:150,em:'🐟'},
+ {id:5,name:'Tablea Sikwate',desc:'Pure cacao tablets for hot chocolate. 10 pcs.',price:160,em:'🍫'},
+ {id:6,name:'Cebu Chorizo',desc:'Sweet-savory native sausage. 6 pcs.',price:220,em:'🌭'}
+];
+const cart={};
+const $=id=>document.getElementById(id);
+const peso=n=>'₱'+n.toLocaleString('en-PH');
+function qr(id,text){const el=$(id);el.innerHTML='';try{new QRCode(el,{text,width:176,height:176,correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR unavailable'}}
+function total(){return PRODUCTS.reduce((s,p)=>s+(cart[p.id]||0)*p.price,0)}
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));$(id).classList.add('open');$('veil').classList.add('on')}
+function closeAll(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));$('veil').classList.remove('on')}
+function renderCart(){
+  const items=PRODUCTS.filter(p=>cart[p.id]);
+  $('count').textContent=items.reduce((s,p)=>s+cart[p.id],0);
+  $('empty').style.display=items.length?'none':'block';
+  $('toCheckout').disabled=!items.length;
+  $('lines').innerHTML=items.map(p=>`<div class="line"><strong>${p.em} ${p.name}</strong><span>${peso(p.price*cart[p.id])}</span>
+    <span class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button>${cart[p.id]}<button data-d="1" data-id="${p.id}" aria-label="Add one ${p.name}">+</button></span><span></span></div>`).join('');
+  $('total').textContent=$('total2').textContent=peso(total());
+}
+$('grid').innerHTML=PRODUCTS.map(p=>`<article class="item"><div class="em">${p.em}</div><h3>${p.name}</h3><p>${p.desc}</p>
+  <div class="row"><span class="price">${peso(p.price)}</span><button class="btn" data-add="${p.id}">Add to cart</button></div></article>`).join('');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;renderCart();}
+  else if(t.dataset.d){const id=t.dataset.id;cart[id]=Math.max(0,(cart[id]||0)+Number(t.dataset.d));renderCart();}
+  else if(t.hasAttribute('data-close'))closeAll();
+});
+$('veil').onclick=closeAll;
+$('cartBtn').onclick=()=>openPanel('cart');
+$('toCheckout').onclick=()=>openPanel('checkout');
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),phone=$('phone').value.trim(),addr=$('addr').value.trim();
+  if(!name||!addr){$('err').textContent='Enter your name and delivery address to continue.';return}
+  if(!/^(\+?63|0)9\d{9}$/.test(phone.replace(/[\s-]/g,''))){$('err').textContent='Enter a valid Philippine mobile number, like 0917 123 4567.';return}
+  $('err').textContent='';
+  const items=PRODUCTS.filter(p=>cart[p.id]),sum=total(),oid='SS-'+Date.now().toString(36).toUpperCase().slice(-6);
+  const useQR=$('pay').value==='qr';
+  $('rinfo').textContent=`Thank you, ${name}. Order ${oid} will be delivered to ${addr}.`;
+  $('rlines').innerHTML=items.map(p=>`<div class="row line"><span>${cart[p.id]} × ${p.name}</span><span>${peso(cart[p.id]*p.price)}</span></div>`).join('')+`<div class="row" style="margin-top:12px"><strong>Total (${useQR?'paid by QR':'cash on delivery'})</strong><span class="total">${peso(sum)}</span></div>`;
+  qr('orderQR',`ORDER:${oid}|NAME:${name}|TOTAL:${sum}|ITEMS:${items.map(p=>cart[p.id]+'x'+p.name).join(',')}`);
+  $('payBox').style.display=useQR?'block':'none';
+  if(useQR)qr('payQR',`SUGBOSWEETS-PAY|${oid}|PHP ${sum}.00`);
+  PRODUCTS.forEach(p=>delete cart[p.id]);renderCart();$('form').reset();openPanel('receipt');
+});
+qr('storeQR',location.href.split('#')[0]);
+renderCart();
+</script>
+</body>
+</html>
